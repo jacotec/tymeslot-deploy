@@ -3,3 +3,4 @@
 # ignored.
 feature/shared-availability-guests
 feature/carddav-contact-suggestions
+deploy/host-email-calendar-meeting-not-a-poll
