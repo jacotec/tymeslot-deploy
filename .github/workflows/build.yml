@@ -4,14 +4,12 @@ name: Build deploy image
 # with the branches in branches.txt merged on top, after the test suite has
 # passed on exactly that tree.
 #
-# The nightly run only builds when something changed since the published
-# image: a new upstream release, a new commit on one of the branches, or a
-# change to this repository's branch list, scripts or recorded resolutions.
+# Started by hand only: a new release is merged and reviewed before it becomes
+# an image. Without `force`, a run builds only when something changed since the
+# published image: a new upstream release, a new commit on one of the branches,
+# or a change to this repository's branch list, scripts or recorded resolutions.
 
 on:
-  schedule:
-    # 02:43 UTC, off the hour: GitHub's scheduler is most contended at :00.
-    - cron: "43 2 * * *"
   workflow_dispatch:
     inputs:
       force:

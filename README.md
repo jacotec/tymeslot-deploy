@@ -15,12 +15,12 @@ upstream `Dockerfile.docker` (default target, bundled PostgreSQL), so it replace
 
 ## How a build runs
 
-[`.github/workflows/build.yml`](.github/workflows/build.yml) runs nightly and on demand
+[`.github/workflows/build.yml`](.github/workflows/build.yml) runs on demand only
 (**Actions → Build deploy image → Run workflow**, with *force* to rebuild anyway).
 
 1. It fingerprints the latest upstream release tag, the head commit of every listed
    branch and the contents of this repository's scripts and `rr-cache/`, and compares
-   the fingerprint with the label on the published `deploy` image. Nightly runs stop
+   the fingerprint with the label on the published `deploy` image. Runs without *force* stop
    here when nothing changed.
 2. [`scripts/assemble.sh`](scripts/assemble.sh) checks out the release tag and merges
    the branches in order.
