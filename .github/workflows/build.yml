@@ -214,6 +214,14 @@ jobs:
           MIX_ENV: test
         run: mix compile --warnings-as-errors
 
+      # The tests that convert real clips skip themselves where ffmpeg is missing,
+      # as it is on this runner image. The published image brings its own.
+      - name: Install ffmpeg
+        if: steps.plan.outputs.build == 'true'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends ffmpeg
+
       - name: Test
         if: steps.plan.outputs.build == 'true'
         working-directory: src
